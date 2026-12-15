@@ -17,9 +17,15 @@ export async function generateMetadata({
   const post = getBlogPost(slug);
   if (!post) return {};
   return {
-    title: post.title,
-    description: post.conclusion || post.title,
-    openGraph: { title: post.title, images: [post.heroImage], type: "article" },
+    title: post.metaTitle ? { absolute: post.metaTitle } : post.title,
+    description: post.metaDescription || post.conclusion || post.title,
+    ...(post.url ? { alternates: { canonical: post.url } } : {}),
+    openGraph: {
+      title: post.metaTitle || post.title,
+      description: post.metaDescription || post.conclusion || post.title,
+      images: [post.heroImage],
+      type: "article",
+    },
   };
 }
 

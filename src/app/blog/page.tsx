@@ -58,7 +58,7 @@ export default function BlogPage() {
       {featuredPost ? (
         <section className="guides-featured">
           <div className="guides-shell">
-            <a className="guides-featured-card reveal" href={`/blog/${featuredPost.slug}`}>
+            <a className="guides-featured-card reveal" href={featuredPost.url || `/blog/${featuredPost.slug}`}>
               <div className="guides-featured-image">
                 <Image alt={featuredPost.title} height={1000} quality={74} sizes="(max-width: 767px) 100vw, 62vw" src={featuredPost.heroImage} width={1400} />
               </div>
@@ -66,8 +66,7 @@ export default function BlogPage() {
                 <p className="guides-card-category">FEATURED GUIDE · {featuredPost.readTime}</p>
                 <h2>{featuredPost.title}</h2>
                 <p>
-                  Start with the room, the direction of the light and the comfort you
-                  want—then choose the finish that brings it all together.
+                  {featuredPost.metaDescription || featuredPost.conclusion}
                 </p>
                 <span className="guides-read-link">Read the guide <b aria-hidden="true">↗</b></span>
               </div>
@@ -106,7 +105,7 @@ export default function BlogPage() {
           <div className="guides-grid" role="list">
             {posts.map((post, index) => (
               <article className="guides-card reveal" data-cat={post.category} key={post.slug} role="listitem">
-                <a className="guides-card-image" href={`/blog/${post.slug}`}>
+                <a className="guides-card-image" href={post.url || `/blog/${post.slug}`}>
                   <Image alt={post.title} height={1100} loading="lazy" quality={72} sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw" src={post.cardImage} width={900} />
                   <span>{String(index + 1).padStart(2, "0")}</span>
                 </a>
@@ -115,9 +114,9 @@ export default function BlogPage() {
                   <span>{post.readTime}</span>
                 </div>
                 <h3>
-                  <a href={`/blog/${post.slug}`}>{post.title}</a>
+                  <a href={post.url || `/blog/${post.slug}`}>{post.title}</a>
                 </h3>
-                <a className="guides-read-link" href={`/blog/${post.slug}`}>
+                <a className="guides-read-link" href={post.url || `/blog/${post.slug}`}>
                   Read guide <b aria-hidden="true">↗</b>
                 </a>
               </article>

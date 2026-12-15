@@ -6,6 +6,9 @@ const CONTENT_DIR = path.join(process.cwd(), "src", "content");
 
 export type BlogPost = {
   slug: string;
+  url?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   title: string;
   category: string;
   author: string;
