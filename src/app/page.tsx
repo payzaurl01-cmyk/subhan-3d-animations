@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getBlogPosts } from "@/lib/content";
 import { HomeQuoteSection } from "@/components/home-quote-section";
 import { ProjectVideoSlider } from "@/components/project-video-slider";
 
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const posts = getBlogPosts().slice(0, 3);
+
   return (
     <main className="home-page">
       <section className="section hero-background">
@@ -824,84 +827,34 @@ export default function HomePage() {
                   </div>
                   <div>
                     <div className="inner-blog-grid" role="list">
-                      <div data-cat="design" role="listitem">
-                        <div className="blog-card reveal">
-                          <a className="blog-image-box inline-block" href="/blog/how-design-trends-shape-buyer-decisions">
-                            <img alt="Light-filtering blinds helping create a cooler, more comfortable room" className="blog-image" loading="lazy" src="/assets/styled-windows/cooler-rooms.webp" />
-                          </a>
-                          <a aria-label="Blog Link" className="blog-card-title-box inline-block" href="/blog/how-design-trends-shape-buyer-decisions">
-                            <h3 className="blog-card-title">
-                              How to Choose Blinds for a Cooler, More Comfortable Home
-                            </h3>
-                          </a>
-                          <div className="blog-author-box">
-                            <div className="blog-author-name">
-                              Interior Blinds &amp; Shutters
+                      {posts.map((post) => (
+                        <div data-cat={post.category} key={post.slug} role="listitem">
+                          <div className="blog-card reveal">
+                            <a className="blog-image-box inline-block" href={post.url || `/blog/${post.slug}`}>
+                              <img alt={post.title} className="blog-image" loading="lazy" src={post.cardImage} />
+                            </a>
+                            <a aria-label="Blog Link" className="blog-card-title-box inline-block" href={post.url || `/blog/${post.slug}`}>
+                              <h3 className="blog-card-title">
+                                {post.title}
+                              </h3>
+                            </a>
+                            <div className="blog-author-box">
+                              <div className="blog-author-name">
+                                {post.author}
+                              </div>
+                              <div className="blog-author-date">
+                                {post.date}
+                              </div>
                             </div>
-                            <div className="blog-author-date">
-                              Aug 11, 2026
-                            </div>
-                          </div>
-                          <div className="blog-card-divider-wrap">
-                            <div className="blog-card-divider" style={{ width: "100%" }}>
-                            </div>
-                            <div className="blog-card-divider-hover" style={{ width: "0%" }}>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div data-cat="architect" role="listitem">
-                        <div className="blog-card reveal">
-                          <a className="blog-image-box inline-block" href="/blog/how-the-real-estate-market-is-evolving-in-2025">
-                            <img alt="Sheer curtains providing privacy while softly filtering natural light" className="blog-image" loading="lazy" src="/assets/styled-windows/more-privacy.webp" />
-                          </a>
-                          <a aria-label="Blog Link" className="blog-card-title-box inline-block" href="/blog/how-the-real-estate-market-is-evolving-in-2025">
-                            <h3 className="blog-card-title">
-                              How to Add Privacy Without Losing Beautiful Natural Light
-                            </h3>
-                          </a>
-                          <div className="blog-author-box">
-                            <div className="blog-author-name">
-                              Interior Blinds &amp; Shutters
-                            </div>
-                            <div className="blog-author-date">
-                              Aug 08, 2026
-                            </div>
-                          </div>
-                          <div className="blog-card-divider-wrap">
-                            <div className="blog-card-divider" style={{ width: "100%" }}>
-                            </div>
-                            <div className="blog-card-divider-hover" style={{ width: "0%" }}>
+                            <div className="blog-card-divider-wrap">
+                              <div className="blog-card-divider" style={{ width: "100%" }}>
+                              </div>
+                              <div className="blog-card-divider-hover" style={{ width: "0%" }}>
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                      <div data-cat="design" role="listitem">
-                        <div className="blog-card reveal">
-                          <a className="blog-image-box inline-block" href="/blog/the-role-of-design-in-real-estate-development">
-                            <img alt="Motorised roller blinds fitted in a warm contemporary bedroom" className="blog-image" loading="lazy" src="/assets/styled-windows/motorised-blinds.webp" />
-                          </a>
-                          <a aria-label="Blog Link" className="blog-card-title-box inline-block" href="/blog/the-role-of-design-in-real-estate-development">
-                            <h3 className="blog-card-title">
-                              Motorised Blinds: Effortless Comfort at the Touch of a Button
-                            </h3>
-                          </a>
-                          <div className="blog-author-box">
-                            <div className="blog-author-name">
-                              Interior Blinds &amp; Shutters
-                            </div>
-                            <div className="blog-author-date">
-                              Aug 05, 2026
-                            </div>
-                          </div>
-                          <div className="blog-card-divider-wrap">
-                            <div className="blog-card-divider" style={{ width: "100%" }}>
-                            </div>
-                            <div className="blog-card-divider-hover" style={{ width: "0%" }}>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
                 </div>
